@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Infinity – Auto‑Learning Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>Infinity — Self‑Learning</h1>
+    <p>Manage sources, run ingestion, and view logs. <strong>Activation phrase remains required for commands.</strong></p>
+  </header>
+
+  <section class="card">
+    <h2>Scheduler</h2>
+    <div id="scheduler-status"></div>
+    <button id="enable-btn">Enable (from settings)</button>
+    <p class="hint">Set <code>AUTO_LEARN_ENABLED=true</code> in <code>.env</code> to allow the scheduler to start. Interval: <code>AUTO_LEARN_INTERVAL_MIN</code>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Sources</h2>
+    <div class="flex">
+      <select id="kind">
+        <option value="urls">URL</option>
+        <option value="rss">RSS</option>
+        <option value="pubmed">PubMed Query</option>
+        <option value="arxiv">arXiv Query</option>
+      </select>
+      <input id="value" placeholder="https://example.com/feed or query string">
+      <button id="add">Add</button>
+      <button id="refresh">Refresh</button>
+    </div>
+    <pre id="sources" class="mono"></pre>
+  </section>
+
+  <section class="card">
+    <h2>Run Now</h2>
+    <button id="run">Ingest Once</button>
+    <pre id="run-result" class="mono"></pre>
+  </section>
+
+  <section class="card">
+    <h2>Logs</h2>
+    <pre id="logs" class="mono"></pre>
+  </section>
+
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

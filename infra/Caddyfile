@@ -1,0 +1,4 @@
+
+assistant.royaldigitalsolution.com {
+  reverse_proxy infinity:8000
+}

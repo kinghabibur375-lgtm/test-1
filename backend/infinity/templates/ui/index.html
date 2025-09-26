@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset='utf-8'><title>Infinity Hologram</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/dashboard.css">
+<style>.avatar{width:200px;height:200px;border-radius:50%;margin:20px auto;background:radial-gradient(closest-side,#2af,#014);animation:pulse 2s infinite}@keyframes pulse{0%{box-shadow:0 0 20px #2af}50%{box-shadow:0 0 60px #2af}100%{box-shadow:0 0 20px #2af}}</style>
+</head>
+<body>
+<header><h1>Infinity Hologram</h1><p>Push-to-talk holographic companion (stub UI).</p></header>
+<div class="card" style="text-align:center">
+  <div class="avatar"></div>
+  <textarea id="msg" placeholder="Speak or type a command..."></textarea><br/>
+  <button id="send">Send</button>
+  <pre id="out" class="mono"></pre>
+</div>
+<script>
+document.getElementById('send').onclick = async () => {
+  const msg = document.getElementById('msg').value || "The King is Here";
+  const r = await fetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg})});
+  const j = await r.json();
+  document.getElementById('out').textContent = JSON.stringify(j,null,2);
+};
+</script>
+</body></html>

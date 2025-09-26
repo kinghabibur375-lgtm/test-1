@@ -1,0 +1,60 @@
+# infra/kubernetes.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infinity
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: infinity }
+  template:
+    metadata:
+      labels: { app: infinity }
+    spec:
+      containers:
+        - name: infinity
+          image: ghcr.io/youruser/infinity:latest
+          ports: [{ containerPort: 8000 }]
+          env:
+            - name: AUTO_LEARN_ENABLED
+              value: "true"
+            - name: ADMIN_APPROVAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: infinity-secrets
+                  key: ADMIN_APPROVAL_TOKEN
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: infinity-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: infinity
+spec:
+  type: ClusterIP
+  selector: { app: infinity }
+  ports:
+    - port: 80
+      targetPort: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: infinity
+spec:
+  rules:
+    - host: assistant.royaldigitalsolution.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: infinity
+                port:
+                  number: 80

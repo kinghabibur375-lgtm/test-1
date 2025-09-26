@@ -1,0 +1,20 @@
+# infra/render.yaml
+services:
+  - type: web
+    name: infinity
+    env: docker
+    plan: starter
+    region: oregon
+    healthCheckPath: /api/health
+    autoDeploy: true
+    dockerContext: .
+    dockerfilePath: Dockerfile
+    envVars:
+      - key: ADMIN_APPROVAL_TOKEN
+        sync: false
+      - key: AUTO_LEARN_ENABLED
+        value: "true"
+    disk:
+      name: data
+      mountPath: /app/data
+      sizeGB: 5

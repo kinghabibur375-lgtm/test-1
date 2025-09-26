@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  infinity:
+    build: .
+    environment:
+      AUTO_LEARN_ENABLED: "true"
+      ADMIN_APPROVAL_TOKEN: ${ADMIN_APPROVAL_TOKEN}
+    volumes:
+      - ./data:/app/data
+    expose:
+      - "8000"
+  nginx:
+    image: nginx:alpine
+    depends_on: [infinity]
+    volumes:
+      - ./infra/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "80:80"

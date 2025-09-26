@@ -1,0 +1,20 @@
+# infra/fly.toml
+app = "infinity-rds"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  AUTO_LEARN_ENABLED = "true"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[mounts]
+  source="data"
+  destination="/app/data"

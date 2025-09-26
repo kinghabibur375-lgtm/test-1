@@ -1,0 +1,9 @@
+[project]
+name = "infinity-agent"
+version = "0.1.0"
+description = "Infinity — Royal Digital Solution personal AI agent"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["backend"]

@@ -1,0 +1,10 @@
+{
+  "name": "infinity-copilot",
+  "displayName": "Infinity Copilot (Example)",
+  "publisher": "royaldigitalsolution",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.85.0" },
+  "activationEvents": ["onLanguage:python","onCommand:infinity.copilot"],
+  "main": "./out/extension.js",
+  "contributes": { "commands": [{ "command":"infinity.copilot", "title":"Infinity: Suggest" }] }
+}
